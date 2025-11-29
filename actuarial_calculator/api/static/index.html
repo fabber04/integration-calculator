@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Enterprise-grade actuarial calculator for financial institutions and professional risk analysis">
+    <title>Actuarial Calculator | Enterprise Financial Tools</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 3H21V21H3V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M9 9H15V15H9V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M3 9H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M9 3V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Actuarial Calculator</h1>
+                        <p class="subtitle">Enterprise Financial Analysis & Risk Modeling</p>
+                    </div>
+                </div>
+                <div class="header-badge">
+                    <span class="badge-icon">🔒</span>
+                    <span class="badge-text">Secure</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="calculator-grid">
+                <!-- Discount Factor Calculator -->
+                <div class="calculator-card" data-card="1">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <h2>Discount Factor</h2>
+                            <p class="card-description">Calculate present value discount factor for financial analysis</p>
+                        </div>
+                    </div>
+                    <form id="discount-form" class="calculator-form">
+                        <div class="form-group">
+                            <label for="df-interest">
+                                <span class="label-text">Interest Rate</span>
+                                <span class="label-unit">(%)</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="df-interest" step="0.01" min="0" max="100" value="5" required>
+                                <span class="input-icon">%</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="df-years">
+                                <span class="label-text">Time Period</span>
+                                <span class="label-unit">(Years)</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="df-years" min="0" value="10" required>
+                                <span class="input-icon">Y</span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-text">Calculate</span>
+                            <span class="btn-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                    </form>
+                    <div id="discount-result" class="result-box"></div>
+                </div>
+
+                <!-- Present Value Calculator -->
+                <div class="calculator-card" data-card="2">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2V22M17 5H9.5C8.57174 5 7.6815 5.36875 7.02513 6.02513C6.36875 6.6815 6 7.57174 6 8.5C6 9.42826 6.36875 10.3185 7.02513 10.9749C7.6815 11.6313 8.57174 12 9.5 12H14.5C15.4283 12 16.3185 12.3687 16.9749 13.0251C17.6313 13.6815 18 14.5717 18 15.5C18 16.4283 17.6313 17.3185 16.9749 17.9749C16.3185 18.6313 15.4283 19 14.5 19H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <h2>Present Value</h2>
+                            <p class="card-description">Calculate present value of future cash flows</p>
+                        </div>
+                    </div>
+                    <form id="pv-form" class="calculator-form">
+                        <div class="form-group">
+                            <label for="pv-future">
+                                <span class="label-text">Future Value</span>
+                                <span class="label-unit">($)</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <span class="input-prefix">$</span>
+                                <input type="number" id="pv-future" step="0.01" min="0" value="100000" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="pv-interest">
+                                <span class="label-text">Interest Rate</span>
+                                <span class="label-unit">(%)</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="pv-interest" step="0.01" min="0" max="100" value="5" required>
+                                <span class="input-icon">%</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="pv-years">
+                                <span class="label-text">Time Period</span>
+                                <span class="label-unit">(Years)</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="pv-years" min="0" value="10" required>
+                                <span class="input-icon">Y</span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-text">Calculate</span>
+                            <span class="btn-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                    </form>
+                    <div id="pv-result" class="result-box"></div>
+                </div>
+
+                <!-- Annuity Factor Calculator -->
+                <div class="calculator-card" data-card="3">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 3V21H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7 16L12 11L16 15L21 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M21 10H16V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <h2>Annuity Factor</h2>
+                            <p class="card-description">Calculate present value annuity factor for periodic payments</p>
+                        </div>
+                    </div>
+                    <form id="annuity-form" class="calculator-form">
+                        <div class="form-group">
+                            <label for="annuity-interest">
+                                <span class="label-text">Interest Rate</span>
+                                <span class="label-unit">(%)</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="annuity-interest" step="0.01" min="0" max="100" value="5" required>
+                                <span class="input-icon">%</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="annuity-years">
+                                <span class="label-text">Time Period</span>
+                                <span class="label-unit">(Years)</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="annuity-years" min="0" value="10" required>
+                                <span class="input-icon">Y</span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-text">Calculate</span>
+                            <span class="btn-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                    </form>
+                    <div id="annuity-result" class="result-box"></div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-header">
+                    <h3>Calculation Methodology</h3>
+                    <div class="info-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 16V12M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <p>This enterprise calculator implements standard actuarial present value calculations for risk assessment and financial modeling. 
+                   All calculations adhere to industry-standard actuarial formulas and regulatory best practices used in professional financial institutions.</p>
+                <div class="formulas-grid">
+                    <div class="formula-box">
+                        <div class="formula-header">
+                            <strong>Discount Factor</strong>
+                        </div>
+                        <div class="formula-content">DF = 1 / (1 + r)<sup>n</sup></div>
+                    </div>
+                    <div class="formula-box">
+                        <div class="formula-header">
+                            <strong>Present Value</strong>
+                        </div>
+                        <div class="formula-content">PV = FV / (1 + r)<sup>n</sup></div>
+                    </div>
+                    <div class="formula-box">
+                        <div class="formula-header">
+                            <strong>Annuity Factor</strong>
+                        </div>
+                        <div class="formula-content">AF = (1 - (1 + r)<sup>-n</sup>) / r</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <p class="footer-copyright">© 2024 Actuarial Calculator. All rights reserved.</p>
+                    <p class="footer-disclaimer">For authorized use only. Calculations are for professional analysis purposes.</p>
+                </div>
+                <div class="footer-section">
+                    <div class="footer-badges">
+                        <span class="footer-badge">ISO 27001 Compliant</span>
+                        <span class="footer-badge">Bank-Grade Security</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
+
